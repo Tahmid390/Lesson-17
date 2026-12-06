@@ -43,7 +43,7 @@ def draw_marks():
         if BOARD[i] == "X":
             text = FONT_LARGE.render("X", True, X_COLOR)
             WIN.blit(text, text.get_rect(center=(x,y)))
-        elif BOARD[i] == "0":
+        elif BOARD[i] == "O":
             text = FONT_LARGE.render("O", True, O_COLOR)
             WIN.blit(text, text.get_rect(center=(x,y)))
 
@@ -126,9 +126,10 @@ while run:
         if event.type == pygame.QUIT:
             run = False
 
-            if event.type == pygame.MOUSEBUTTONDOWN:
+        if event.type == pygame.MOUSEBUTTONDOWN:
                 pos = pygame.mouse.get_pos()
 
+        
                 if restart_btn.collidepoint(pos):
                     reset_game()
 
@@ -150,7 +151,7 @@ while run:
                     else:
                         ai_move()
 
-                        if check_win(BOARD, "O"):
+                        if check_win(BOARD, "0"):
                             GAME_OVER = True
                             WINNER = "AI Wins!"
                             AI_SCORE += 1
