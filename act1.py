@@ -80,7 +80,7 @@ def check_full():
 def ai_move():
     for i in range(9):
         if BOARD[i].isdigit():
-            temp = BOARD.copy():
+            temp = BOARD.copy()
             temp[i]= "0"
             if check_win(temp, "0"):
                 BOARD[i]= "0"
@@ -95,5 +95,77 @@ def ai_move():
                 return
 
 
-    choices = [i for i in range(9 if BOARD[i].isdigit)]
+    choices = [i for i in range(9) if BOARD[i].isdigit()]
     BOARD[random.choice(choices)]= "O"
+
+def reset_game():
+    global BOARD, GAME_OVER, WINNER
+    BOARD = [str(i)for i in range(1,10)]
+    GAME_OVER = False
+    WINNER = None
+
+def  get_cell(pos):
+    x,y = pos
+    if y >= WIDTH:
+        return None
+    col = x// CELL_SIZE
+    row = y//CELL_SIZE
+    return row*3 + col
+
+clock = pygame.time.Clock()
+run = True
+
+while run:
+    clock.tick(60)
+    WIN.fill(BG_COLOR)
+    draw_grid()
+    draw_marks()
+    restart_btn= display_status()
+
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            run = False
+
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                pos = pygame.mouse.get_pos()
+
+                if restart_btn.collidepoint(pos):
+                    reset_game()
+
+                if not GAME_OVER:
+                    idx = get_cell(pos)
+                    if idx is not None and BOARD[idx].isdigit():
+                        BOARD[idx] = "X"
+
+                    if check_win(BOARD, "X"):
+                        GAME_OVER = True
+                        WINNER = "You Win!"
+                        PLAYER_SCORE += 1
+
+                    elif check_full():
+                        GAME_OVER = True
+                        WINNER = "Draw"
+                        DRAW_SCORE += 1
+
+                    else:
+                        ai_move()
+
+                        if check_win(BOARD, "O"):
+                            GAME_OVER = True
+                            WINNER = "AI Wins!"
+                            AI_SCORE += 1
+
+                        elif check_full():
+                            GAME_OVER = True
+                            WINNER = "Draw"
+                            DRAW_SCORE += 1
+
+    pygame.display.update()
+
+pygame.quit()
+sys.exit()
+
+
+
+
+
