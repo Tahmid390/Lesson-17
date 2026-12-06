@@ -138,28 +138,28 @@ while run:
                     if idx is not None and BOARD[idx].isdigit():
                         BOARD[idx] = "X"
 
-                    if check_win(BOARD, "X"):
-                        GAME_OVER = True
-                        WINNER = "You Win!"
-                        PLAYER_SCORE += 1
-
-                    elif check_full():
-                        GAME_OVER = True
-                        WINNER = "Draw"
-                        DRAW_SCORE += 1
-
-                    else:
-                        ai_move()
-
-                        if check_win(BOARD, "0"):
+                        if check_win(BOARD, "X"):
                             GAME_OVER = True
-                            WINNER = "AI Wins!"
-                            AI_SCORE += 1
+                            WINNER = "You Win!"
+                            PLAYER_SCORE += 1
 
                         elif check_full():
                             GAME_OVER = True
                             WINNER = "Draw"
                             DRAW_SCORE += 1
+
+                        else:
+                            ai_move()
+
+                            if check_win(BOARD, "0"):
+                                GAME_OVER = True
+                                WINNER = "AI Wins!"
+                                AI_SCORE += 1
+
+                            elif check_full():
+                                GAME_OVER = True
+                                WINNER = "Draw"
+                                DRAW_SCORE += 1
 
     pygame.display.update()
 
